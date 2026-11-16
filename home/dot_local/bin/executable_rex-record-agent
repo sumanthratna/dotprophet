@@ -31,5 +31,6 @@ mkdir -p "$dir" || exit 0
 # Records for panes that no longer exist are never read again.
 find "$dir" -type f -mtime +30 -delete 2>/dev/null
 file=$dir/$(printf %s "$REX_BLOCK" | tr -c 'A-Za-z0-9._-' _)
+# shellcheck disable=SC2015 # rm on any failure is the intended cleanup
 printf '%s\t%s\n' "$agent" "$id" >"$file.tmp" && mv "$file.tmp" "$file" || rm -f "$file.tmp"
 exit 0
