@@ -26,4 +26,4 @@ enabled = true
 # `atuin threads search` can find them. Secrets are masked; stays local while
 # sync is off: https://docs.atuin.sh/latest/ai/threads/
 [threads]
-capture = true
+enabled = true
