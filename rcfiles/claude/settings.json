@@ -20,22 +20,6 @@
             "type": "command",
             "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
             "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "rex-record-agent claude",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "rex-record-agent claude end",
-            "timeout": 5
           }
         ]
       }
@@ -91,7 +75,6 @@
       }
     }
   },
-  "autoUpdatesChannel": "latest",
   "outputStyle": "Concise",
   "feedbackDrafts": "notify",
   "effortLevel": "xhigh",
@@ -117,6 +100,7 @@
   },
   "showClearContextOnPlanAccept": true,
   "askUserQuestionTimeout": "never",
+  "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "voice": {
     "enabled": false,

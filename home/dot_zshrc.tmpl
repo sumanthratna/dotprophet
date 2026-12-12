@@ -10,13 +10,9 @@ path=({{ .chezmoi.homeDir }}/.local/bin $path)
 # Atuin output capture: re-exec this shell inside atuin's PTY proxy before
 # anything else loads (atuin init would do it only at the end, after the whole
 # zshrc has already run once). A no-op inside the proxy and for `zsh -c`.
+# In Rex, atuin reads the pane's output from Rex instead and leaves this shell
+# in place, so Rex can still resume programs.
 if (( $+commands[atuin] )); then
-  # A proxy that starts with no daemon running never captures, so start the
-  # daemon first. Only in a new terminal's outer shell, which is about to exec.
-  if [[ -t 0 && -t 1 && -z ${ATUIN_PTY_PROXY_ACTIVE-} && -z ${ZSH_EXECUTION_STRING-} ]]; then
-    # `daemon status` exits 0 either way, so check what it prints.
-    [[ $(atuin daemon status 2>/dev/null) == 'Daemon running'* ]] || atuin daemon restart &>/dev/null
-  fi
   [[ ~/.cache/atuin-pty-proxy.zsh -nt $commands[atuin] ]] || atuin pty-proxy init zsh >~/.cache/atuin-pty-proxy.zsh 2>/dev/null
   source ~/.cache/atuin-pty-proxy.zsh
 fi
@@ -106,9 +102,6 @@ _cache_gen ~/.cache/fzf.zsh fzf --zsh && source ~/.cache/fzf.zsh
 [[ ~/.cache/atuin.zsh -nt ~/.atuin/config.toml ]] || rm -f ~/.cache/atuin.zsh
 _cache_gen ~/.cache/atuin.zsh atuin init zsh && source ~/.cache/atuin.zsh
 unfunction _cache_gen
-# Resume the agent that ran in this Rex pane before a server restart. After the
-# vi-mode plugin and before the first prompt, so not deferred.
-source ~/.config/zsh/rex-resume.zsh
 # zsh-oracle after Atuin so it goes ahead of Atuin as the first
 # zsh-autosuggestions strategy. Skipped where it is not checked out.
 [[ -r ~/quantum/zsh-oracle/zsh-oracle.plugin.zsh ]] && source ~/quantum/zsh-oracle/zsh-oracle.plugin.zsh

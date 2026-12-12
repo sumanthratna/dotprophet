@@ -1,5 +1,5 @@
-# Codex settings kept in the dotfiles. rex-record-agent and the rest of the repo
-# assume them. Everything else in ~/.codex/config.toml (trusted projects, hook
+# Codex settings kept in the dotfiles. The rest of the repo assumes them.
+# Everything else in ~/.codex/config.toml (trusted projects, hook
 # trust hashes, plugin and skill state) is machine-specific, so it stays out of
 # the repo: home/dot_codex/modify_private_config.toml.tmpl keeps those tables as they are.
 model = "gpt-6-astra"

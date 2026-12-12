@@ -2,3 +2,7 @@
 .zgen
 # Replaced by Atuin.
 .local/share/zsh/plugins/zsh-histdb
+# Replaced by Rex's native program resume.
+.local/bin/rex-record-agent
+.config/zsh/rex-resume.zsh
+.local/state/rex-agents

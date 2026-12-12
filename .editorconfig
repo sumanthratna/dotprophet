@@ -1,6 +1,6 @@
 root = true
 
-[{*.sh,*.sh.tmpl,**/executable_rex-record-agent}]
+[{*.sh,*.sh.tmpl}]
 indent_style = space
 indent_size = 2
 
